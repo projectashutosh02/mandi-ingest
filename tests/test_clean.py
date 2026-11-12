@@ -1,4 +1,13 @@
-from mandi_ingest.clean import is_price_consistent, normalize_name, quintal_to_kg
+from datetime import date
+
+import pytest
+
+from mandi_ingest.clean import (
+    is_price_consistent,
+    normalize_name,
+    parse_arrival_date,
+    quintal_to_kg,
+)
 
 
 def test_normalize_name_strips_and_titles():
@@ -27,3 +36,24 @@ def test_is_price_consistent_false_when_inverted():
 
 def test_is_price_consistent_false_when_modal_is_zero():
     assert is_price_consistent(0, 0, 0) is False
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("19/10/2026", date(2026, 10, 19)),
+        ("01/02/2026", date(2026, 2, 1)),
+        (" 19/10/2026 ", date(2026, 10, 19)),
+    ],
+)
+def test_parse_arrival_date_valid(raw, expected):
+    assert parse_arrival_date(raw) == expected
+
+
+@pytest.mark.parametrize(
+    "raw",
+    ["2026-10-19", "31/02/2026", "", "19-10-2026", "abc"],
+)
+def test_parse_arrival_date_invalid(raw):
+    with pytest.raises(ValueError):
+        parse_arrival_date(raw)
