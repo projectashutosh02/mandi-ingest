@@ -1,0 +1,11 @@
+state,district,market,commodity,variety,grade,arrival_date,min_price,max_price,modal_price
+Goa,North Goa,Mapusa,Onion,Local,FAQ,19/10/2026,2200,2600,2400
+Goa,South Goa,Margao,Tomato,Hybrid,FAQ,19/10/2026,1800,2200,2000
+Goa,North Goa,Mapusa,Potato,Local,FAQ,20/10/2026,1500,1900,1700
+Goa,South Goa,Margao,Onion,Local,FAQ,20/10/2026,2300,2700,2500
+Goa,North Goa,Mapusa,Tomato,Hybrid,FAQ,21/10/2026,1700,2100,1900
+Goa,North Goa,Mapusa,Onion,Local,FAQ,2026-10-19,2200,2600,2400
+Goa,South Goa,Margao,Potato,Local,FAQ,31/02/2026,1500,1900,1700
+Goa,North Goa,Mapusa,Tomato,Hybrid,FAQ,,1800,2200,2000
+Goa,South Goa,Margao,Onion,Local,FAQ,22/10/2026,3000,2000,2500
+Goa,North Goa,Mapusa,Potato,Local,FAQ,22/10/2026,1500,1900,NR
